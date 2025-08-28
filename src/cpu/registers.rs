@@ -27,7 +27,7 @@ impl Status {
     }
 
     pub fn from_bits_truncate(bits: u8) -> Self {
-        Status(bits & 0xff)
+        Status(bits)
     }
 
     #[inline(always)]
