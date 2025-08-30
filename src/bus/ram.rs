@@ -11,14 +11,13 @@ pub struct Ram([u8; RAM_SIZE as usize]);
 impl Device for Ram {
     #[inline(always)]
     fn read(&self, addr: u16) -> u8 {
-        let addr = (addr as usize) & 0x07ff;
-        self[addr]
+        self[self.sanitize_addr(addr) as usize]
     }
 
     #[inline(always)]
     fn write(&mut self, addr: u16, byte: u8) {
-        let addr = (addr as usize) & 0x07ff;
-        self[addr] = byte;
+        let sanitize_addr = self.sanitize_addr(addr) as usize;
+        self[sanitize_addr] = byte;
     }
 
     #[inline(always)]
@@ -26,6 +25,11 @@ impl Device for Ram {
         // ram of nes mirrors first 0x800 untill 0x1fff
         // so any number in the range is accepted we just & 0x07ff
         addr < 0x2000
+    }
+
+    #[inline(always)]
+    fn sanitize_addr(&self, addr: u16) -> u16 {
+        addr & 0x07ff
     }
 }
 
